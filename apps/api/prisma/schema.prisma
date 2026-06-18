@@ -1,0 +1,90 @@
+// Prisma schema — ozge-site API
+// Docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Singleton profile row that powers the hero / about / contact areas.
+model Profile {
+  id       String @id @default(cuid())
+  name     String
+  role     String
+  tagline  String
+  lead     String
+  location String
+  mode     String
+  email    String
+  linkedin String
+  english  String
+  degree   String
+}
+
+/// "Assertions that held up" — headline metrics.
+model Stat {
+  id     String @id @default(cuid())
+  order  Int
+  tag    String
+  value  String
+  desc   String
+  source String
+}
+
+/// A toolchain group (e.g. "Test Automation & QA") with its skills as JSON.
+/// skills shape: { name: string; key: boolean }[]
+model SkillGroup {
+  id      String @id @default(cuid())
+  order   Int
+  heading String
+  skills  Json
+}
+
+model Experience {
+  id         String   @id @default(cuid())
+  order      Int
+  period     String
+  role       String
+  org        String
+  live       Boolean  @default(false)
+  highlights String[]
+}
+
+model Industry {
+  id       String @id @default(cuid())
+  order    Int
+  code     String
+  title    String
+  subtitle String
+}
+
+model Education {
+  id    String @id @default(cuid())
+  order Int
+  title String
+  meta  String
+}
+
+model Certification {
+  id    String @id @default(cuid())
+  order Int
+  title String
+  meta  String
+}
+
+/// Stored submissions from the contact form.
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  message   String
+  ip        String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
